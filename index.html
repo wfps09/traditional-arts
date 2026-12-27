@@ -94,7 +94,7 @@ function openDetail(i){const r=DATA[i];const d=document.getElementById('detail')
  <h2>${esc(r['學校'])}－${esc(r['社團'])}</h2><p class="meta">${esc(r['年度'])}年度・${esc(r['組別'])}${r['創團時間']?'・創團 '+esc(r['創團時間']):''}</p>
  <dl>${field('指導老師',r['指導老師'])}${field('團員人數',r['團員人數'])}${field('社團簡介',r['社團簡介'])}
  ${field('大事紀要',r['大事紀要'])}${field('推動心得',r['推動心得'])}${field('自我評鑑',r['自我評鑑'])}${field('建議事項',r['建議事項'])}</dl>
- ${r['資料夾連結']?`<a class="btn" href="${esc(r['資料夾連結'])}">開啟成果資料夾（計畫・相片・影片）</a>`:''}`;
+ ${r['資料夾連結']?`<a class="btn" target="_blank" rel="noopener" href="${esc(r['資料夾連結'])}">開啟成果資料夾（計畫・相片・影片）</a>`:''}`;
  d.showModal();}
 ['f-year','f-level','f-cat','f-q'].forEach(id=>document.getElementById(id).addEventListener('input',render));;(()=>{const d=DATA;
  const years=[...new Set(d.map(r=>r['年度']).filter(Boolean))].sort((a,b)=>a-b);
